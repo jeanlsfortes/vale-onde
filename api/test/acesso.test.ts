@@ -3,9 +3,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { AcessoService } from "../src/acesso/acesso.service";
-import { GoogleService, type ContaGoogle } from "../src/acesso/google.service";
-import { BancoService } from "../src/banco/banco.service";
+import { AcessoService } from "../src/acesso/acesso.service.js";
+import { GoogleService, type ContaGoogle } from "../src/acesso/google.service.js";
+import { BancoService } from "../src/banco/banco.service.js";
 
 const ANA = { nome: "Ana", email: "ana@exemplo.com", senha: "senha-da-ana" };
 let conta: ContaGoogle;

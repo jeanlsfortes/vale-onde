@@ -4,9 +4,9 @@ import { NestFactory } from "@nestjs/core";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { AppModule } from "./app.module";
+import { AppModule } from "./app.module.js";
 
-const RAIZ = resolve(__dirname, "../..");
+const RAIZ = resolve(import.meta.dirname, "../..");
 
 async function iniciar() {
   const env = resolve(RAIZ, ".env");

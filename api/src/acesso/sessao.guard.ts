@@ -1,7 +1,7 @@
 import { CanActivate, createParamDecorator, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
 import type { Request } from "express";
-import type { Visitante } from "../locais/locais.service";
-import { AcessoService, type Usuario } from "./acesso.service";
+import type { Visitante } from "../locais/locais.service.js";
+import { AcessoService, type Usuario } from "./acesso.service.js";
 
 export const COOKIE_SESSAO = "valeonde_sessao";
 export type Pedido = Request & { usuario?: Usuario; admin?: boolean };

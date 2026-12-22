@@ -5,13 +5,13 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createClient } from "@libsql/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BancoService } from "../src/banco/banco.service";
+import { BancoService } from "../src/banco/banco.service.js";
 import {
   distanciaKm, FILTROS_VAZIOS, filtrarLocais, ordenarPorDistancia, type EntradaRelato, type Local,
-} from "../src/locais/dominio";
-import { EnderecoService, lerPerto, lerResultados, urlBusca } from "../src/locais/endereco.service";
-import { esquemaEntrada } from "../src/locais/esquemas";
-import { LocaisService } from "../src/locais/locais.service";
+} from "../src/locais/dominio.js";
+import { EnderecoService, lerPerto, lerResultados, urlBusca } from "../src/locais/endereco.service.js";
+import { esquemaEntrada } from "../src/locais/esquemas.js";
+import { LocaisService } from "../src/locais/locais.service.js";
 
 const ANA = "11111111-1111-4111-8111-111111111111";
 const BETO = "22222222-2222-4222-8222-222222222222";

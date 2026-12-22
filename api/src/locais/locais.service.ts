@@ -1,10 +1,10 @@
 import { ConflictException, ForbiddenException, Injectable, NotFoundException, OnModuleInit } from "@nestjs/common";
 import type { InStatement, Transaction } from "@libsql/client";
 import { randomUUID } from "node:crypto";
-import { BancoService, type Executor } from "../banco/banco.service";
-import { chaveNome, podeEditarLocal, type EntradaRelato, type Local, type Relato } from "./dominio";
-import { esquemaLocalImportado, type LocalImportado } from "./esquemas";
-import locaisIniciais from "./locais-iniciais.json";
+import { BancoService, type Executor } from "../banco/banco.service.js";
+import { chaveNome, podeEditarLocal, type EntradaRelato, type Local, type Relato } from "./dominio.js";
+import { esquemaLocalImportado, type LocalImportado } from "./esquemas.js";
+import locaisIniciais from "./locais-iniciais.json" with { type: "json" };
 
 /** Quem está pedindo: o usuário logado e se está no modo administradora. */
 export interface Visitante {

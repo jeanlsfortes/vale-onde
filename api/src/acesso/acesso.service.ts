@@ -1,9 +1,9 @@
 import { ConflictException, Injectable, UnauthorizedException } from "@nestjs/common";
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
-import { BancoService, type Executor } from "../banco/banco.service";
-import { GoogleService } from "./google.service";
-import { Limitador } from "./limitador";
-import { conferirSenha, gerarHash } from "./senha";
+import { BancoService, type Executor } from "../banco/banco.service.js";
+import { GoogleService } from "./google.service.js";
+import { Limitador } from "./limitador.js";
+import { conferirSenha, gerarHash } from "./senha.js";
 
 export const DURACAO_SESSAO_MS = 30 * 24 * 60 * 60 * 1000;
 const DEZ_MINUTOS = 10 * 60_000;

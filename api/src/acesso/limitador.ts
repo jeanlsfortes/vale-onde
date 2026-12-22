@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus } from "@nestjs/common";
 import { createHash } from "node:crypto";
-import type { BancoService } from "../banco/banco.service";
+import type { BancoService } from "../banco/banco.service.js";
 
 /**
  * Conta ocorrências por chave dentro de uma janela de tempo. Fica no banco porque, na Vercel,

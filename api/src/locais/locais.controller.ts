@@ -2,11 +2,11 @@ import {
   Body, Controller, Delete, ForbiddenException, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Req, UseGuards,
 } from "@nestjs/common";
 import type { Request } from "express";
-import { AcessoService } from "../acesso/acesso.service";
-import { lerSessao, LoginGuard, Quem } from "../acesso/sessao.guard";
-import { EnderecoService } from "./endereco.service";
-import { esquemaBuscaEndereco, esquemaEntrada, esquemaImportacao, validar } from "./esquemas";
-import { LocaisService, type Visitante } from "./locais.service";
+import { AcessoService } from "../acesso/acesso.service.js";
+import { lerSessao, LoginGuard, Quem } from "../acesso/sessao.guard.js";
+import { EnderecoService } from "./endereco.service.js";
+import { esquemaBuscaEndereco, esquemaEntrada, esquemaImportacao, validar } from "./esquemas.js";
+import { LocaisService, type Visitante } from "./locais.service.js";
 
 @Controller("locais")
 export class LocaisController {

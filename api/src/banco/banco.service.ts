@@ -75,7 +75,7 @@ export class BancoService implements OnApplicationShutdown {
       this.cliente = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN?.trim() });
     } else {
       if (process.env.VERCEL) throw new Error("Defina TURSO_DATABASE_URL e TURSO_AUTH_TOKEN no painel da Vercel.");
-      const arquivo = resolve(process.env.CAMINHO_BANCO || resolve(__dirname, "../../dados/valeonde.sqlite"));
+      const arquivo = resolve(process.env.CAMINHO_BANCO || resolve(import.meta.dirname, "../../dados/valeonde.sqlite"));
       mkdirSync(resolve(arquivo, ".."), { recursive: true });
       this.cliente = createClient({ url: pathToFileURL(arquivo).href });
     }

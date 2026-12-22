@@ -1,8 +1,8 @@
 import { Injectable, ServiceUnavailableException } from "@nestjs/common";
 import { setTimeout as esperar } from "node:timers/promises";
-import { Limitador } from "../acesso/limitador";
-import { BancoService } from "../banco/banco.service";
-import { normalizar, type Ponto, type ResultadoEndereco } from "./dominio";
+import { Limitador } from "../acesso/limitador.js";
+import { BancoService } from "../banco/banco.service.js";
+import { normalizar, type Ponto, type ResultadoEndereco } from "./dominio.js";
 
 const NOMINATIM_PADRAO = "https://nominatim.openstreetmap.org";
 // A política do Nominatim pede um User-Agent que identifique o app; sem dados pessoais.

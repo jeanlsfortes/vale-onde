@@ -1,10 +1,10 @@
 import { Body, Controller, Get, HttpCode, Ip, Post, Req, Res, UseGuards } from "@nestjs/common";
 import type { Request, Response } from "express";
 import { z } from "zod";
-import { validar } from "../locais/esquemas";
-import { AcessoService, DURACAO_SESSAO_MS, type Usuario } from "./acesso.service";
-import { GoogleService } from "./google.service";
-import { COOKIE_SESSAO, lerSessao, LoginGuard } from "./sessao.guard";
+import { validar } from "../locais/esquemas.js";
+import { AcessoService, DURACAO_SESSAO_MS, type Usuario } from "./acesso.service.js";
+import { GoogleService } from "./google.service.js";
+import { COOKIE_SESSAO, lerSessao, LoginGuard } from "./sessao.guard.js";
 
 const email = z.string().trim().toLowerCase().max(254).pipe(z.email());
 const esquemaCadastro = z.object({

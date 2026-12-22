@@ -1,6 +1,6 @@
 import { BadRequestException } from "@nestjs/common";
 import { z } from "zod";
-import { CATEGORIAS, MODALIDADES, OPERADORAS, PAGAMENTOS, RESULTADOS } from "./dominio";
+import { CATEGORIAS, MODALIDADES, OPERADORAS, PAGAMENTOS, RESULTADOS } from "./dominio.js";
 
 const texto = (max: number) => z.string().trim().min(1).max(max);
 const pagamentos = z.array(z.enum(PAGAMENTOS)).transform((lista) => [...new Set(lista)]);

@@ -1,11 +1,11 @@
 import { Module } from "@nestjs/common";
-import { AcessoController } from "./acesso/acesso.controller";
-import { AcessoService } from "./acesso/acesso.service";
-import { GoogleService } from "./acesso/google.service";
-import { BancoService } from "./banco/banco.service";
-import { EnderecoService } from "./locais/endereco.service";
-import { LocaisController } from "./locais/locais.controller";
-import { LocaisService } from "./locais/locais.service";
+import { AcessoController } from "./acesso/acesso.controller.js";
+import { AcessoService } from "./acesso/acesso.service.js";
+import { GoogleService } from "./acesso/google.service.js";
+import { BancoService } from "./banco/banco.service.js";
+import { EnderecoService } from "./locais/endereco.service.js";
+import { LocaisController } from "./locais/locais.controller.js";
+import { LocaisService } from "./locais/locais.service.js";
 
 @Module({
   controllers: [AcessoController, LocaisController],
