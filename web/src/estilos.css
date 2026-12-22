@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Cores da marca. Neutros, verde e vermelho usam as paletas slate, emerald e red do Tailwind. */
+@theme {
+  --font-sans: "Inter Variable", system-ui, "Segoe UI", sans-serif;
+  --color-marca: var(--color-blue-600);
+  --color-marca-forte: var(--color-blue-700);
+  --color-marca-suave: var(--color-blue-50);
+  --color-marca-borda: var(--color-blue-200);
+  --shadow-marca: 0 4px 6px -1px rgb(21 93 252 / 0.2), 0 2px 4px -2px rgb(21 93 252 / 0.2);
+  --animate-surgir: surgir 0.22s ease-out;
+
+  @keyframes surgir {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+}
+
+@layer base {
+  body { @apply bg-slate-50 font-sans text-slate-900 antialiased; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  ::selection { @apply bg-blue-100 text-blue-950; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-blue-500; }
+}
+
+@layer components {
+  .painel { @apply rounded-3xl border border-slate-200 bg-white shadow-sm; }
+  .botao { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition disabled:opacity-60 sm:text-sm; }
+  .botao-principal { @apply bg-marca text-white shadow-marca hover:bg-marca-forte active:scale-95; }
+  .botao-neutro { @apply bg-slate-100 text-slate-700 hover:bg-slate-200; }
+  .botao-rodape { @apply border border-slate-200 bg-slate-100 px-3.5 py-2 text-slate-600 hover:bg-marca-suave hover:text-marca-forte sm:text-xs; }
+
+  .etiqueta { @apply rounded-xl bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-marca-suave hover:text-marca-forte; }
+  .etiqueta[aria-pressed="true"] { @apply bg-marca text-white shadow-sm; }
+
+  /* Chave segmentada (Ver como / Ordenar por): visual diferente das etiquetas de filtro, para não confundir. */
+  .segmento { @apply inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1; }
+  .segmento-opcao { @apply flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-slate-600 transition hover:text-slate-900 sm:text-sm; }
+  .segmento-opcao[aria-pressed="true"] { @apply bg-white text-marca-forte shadow-sm ring-1 ring-slate-200; }
+  .rotulo-segmento { @apply mb-1 block text-[11px] font-bold tracking-wider text-slate-500 uppercase; }
+
+  .campo { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition placeholder:text-slate-500 focus:border-transparent focus:outline-2 focus:outline-offset-0 focus:outline-blue-500 disabled:bg-slate-100 disabled:text-slate-500; }
+  .rotulo { @apply mb-1.5 block text-xs font-bold text-slate-700; }
+  .titulo-filtro { @apply mb-2 block text-[11px] font-bold tracking-wider text-slate-500 uppercase; }
+
+  .opcao { @apply flex cursor-pointer items-center justify-center rounded-xl border border-slate-200 px-2 py-2.5 text-center text-xs font-bold text-slate-600 transition hover:border-marca-borda has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-500; }
+
+  .janela { @apply m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:p-7; }
+  .janela[open] { @apply animate-surgir; }
+  .janela::backdrop { @apply bg-slate-900/50 backdrop-blur-sm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/*
+ * Mapa. Fica fora de @layer de propósito: o CSS do Leaflet não usa camadas e venceria qualquer regra
+ * em camada. Ele carrega depois (chunk do mapa), então os seletores aqui precisam ser mais específicos.
+ */
+.mapa-valeonde.leaflet-container { font-family: inherit; background: var(--color-slate-100); }
+.leaflet-popup-content a.botao-neutro { color: var(--color-slate-700); }
+/* Prefixado: com a mesma especificidade, a regra do Leaflet (carregada depois) venceria. */
+.mapa-valeonde .leaflet-popup-content-wrapper { border-radius: 1rem; }
+
+/* Marcador: bolinha com o emoji da categoria, borda na cor da situação e uma ponta embaixo. */
+.marcador {
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--color-slate-400);
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 0.3);
+  font-size: 17px;
+  line-height: 1;
+}
+.marcador::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 50%;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: inherit;
+}
+.marcador-aceito { border-color: var(--color-emerald-600); }
+.marcador-recusado { border-color: var(--color-red-600); }
+.marcador-divergente { border-color: var(--color-amber-500); }
+
+/* Ponto escolhido no cadastro: arrastável, por isso sem ponta. */
+.marcador-ponto {
+  border: 3px solid white;
+  border-radius: 9999px;
+  background: var(--color-blue-600);
+  box-shadow: 0 1px 6px rgb(15 23 42 / 0.5);
+}

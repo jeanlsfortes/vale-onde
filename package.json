@@ -1,0 +1,14 @@
+{
+  "name": "site-cartao",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=22.13" },
+  "workspaces": ["api", "web"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w api\" \"npm run dev -w web\"",
+    "build": "npm run build -w api && npm run build -w web",
+    "start": "npm run start -w api",
+    "test": "npm run test -w api"
+  },
+  "devDependencies": { "concurrently": "^9.2.1", "typescript": "~5.9.3" }
+}

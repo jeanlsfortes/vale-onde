@@ -1,0 +1,159 @@
+[
+  {
+    "name": "Browns Doceria",
+    "category": "Restaurante",
+    "location": "R. Alm. Henrique Pinheiro Guedes, 240 - Duque de Caxias, Cuiabá - MT",
+    "tip": "",
+    "updatedAt": 1795867200000,
+    "reports": [
+      {
+        "operator": "Pluxee",
+        "modality": "Alimentação",
+        "payments": [
+          "Aproximação NFC",
+          "Cartão Virtual",
+          "Cartão Físico"
+        ],
+        "status": "accepted",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "Restaurante Comazze",
+    "category": "Restaurante",
+    "location": "Rua Villa Maria, 178 - Baú, Cuiabá",
+    "tip": "",
+    "updatedAt": 1795435200000,
+    "reports": [
+      {
+        "operator": "Flash",
+        "modality": "Alimentação",
+        "payments": [
+          "Cartão Físico",
+          "Aproximação NFC",
+          "Cartão Virtual"
+        ],
+        "status": "accepted",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "MADERO",
+    "category": "Restaurante",
+    "location": "Cuiabá",
+    "tip": "Só aceitam cartão físico.",
+    "updatedAt": 1795435140000,
+    "reports": [
+      {
+        "operator": "Alelo",
+        "modality": "Alimentação",
+        "payments": [
+          "Cartão Físico"
+        ],
+        "status": "accepted",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "Spoleto",
+    "category": "Restaurante",
+    "location": "Cuiabá",
+    "tip": "",
+    "updatedAt": 1795435080000,
+    "reports": [
+      {
+        "operator": "Pluxee",
+        "modality": "Alimentação",
+        "payments": [
+          "Cartão Físico",
+          "Aproximação NFC",
+          "Cartão Virtual"
+        ],
+        "status": "accepted",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "Lojas Americanas",
+    "category": "Mercado",
+    "location": "Cuiabá/Várzea Grande",
+    "tip": "",
+    "updatedAt": 1795435020000,
+    "reports": [
+      {
+        "operator": "Alelo",
+        "modality": "Alimentação",
+        "payments": [
+          "Cartão Físico",
+          "Aproximação NFC",
+          "Cartão Virtual"
+        ],
+        "status": "accepted",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "Tempero Certo Restaurante",
+    "category": "Restaurante",
+    "location": "Centro Politico, Cuiabá",
+    "tip": "",
+    "updatedAt": 1795434960000,
+    "reports": [
+      {
+        "operator": "Pluxee",
+        "modality": "Alimentação",
+        "payments": [
+          "Cartão Físico",
+          "Aproximação NFC",
+          "Cartão Virtual"
+        ],
+        "status": "accepted",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "Maria Cuiabana",
+    "category": "Restaurante",
+    "location": "Cuiabá",
+    "tip": "",
+    "updatedAt": 1795434900000,
+    "reports": [
+      {
+        "operator": "Pluxee",
+        "modality": "Alimentação",
+        "payments": [
+          "Cartão Físico",
+          "Aproximação NFC",
+          "Cartão Virtual"
+        ],
+        "status": "accepted",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cupim Bar",
+    "category": "Restaurante",
+    "location": "Av. das Torres - Santa Cruz II, Cuiabá - MT",
+    "tip": "",
+    "updatedAt": 1795434840000,
+    "reports": [
+      {
+        "operator": "Pluxee",
+        "modality": "Alimentação",
+        "payments": [
+          "Aproximação NFC",
+          "Cartão Virtual"
+        ],
+        "status": "accepted",
+        "count": 1
+      }
+    ]
+  }
+]
