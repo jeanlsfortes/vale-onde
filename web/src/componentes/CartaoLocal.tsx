@@ -1,8 +1,9 @@
 import {
-  contarResultados, distanciaKm, ehRecente, EMOJI_CATEGORIA, podeEditarLocal, pontoDo, tempoRelativo, textoDistancia,
+  contarResultados, ehRecente, EMOJI_CATEGORIA, podeEditarLocal, tempoRelativo,
   type Local, type Ponto, type Relato,
 } from "@dominio";
-import { MapPin, Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
+import { EnderecoLocal } from "./EnderecoLocal";
 
 interface Props {
   local: Local;
@@ -18,7 +19,6 @@ interface Props {
 
 export function CartaoLocal({ local, agora, admin, posicao, aoRelatar, aoEditar, aoExcluirRelato, aoExcluirLocal }: Props) {
   const { aceitos, recusados } = contarResultados(local);
-  const ponto = pontoDo(local);
   const recente = ehRecente(local.updatedAt, agora);
 
   return (
@@ -33,13 +33,7 @@ export function CartaoLocal({ local, agora, admin, posicao, aoRelatar, aoEditar,
         </span>
       </div>
       <h3 className="mt-2 text-lg font-extrabold wrap-anywhere">{local.name}</h3>
-      <p className="mt-0.5 flex gap-1 text-xs text-slate-500">
-        <MapPin className="size-3.5 shrink-0 text-marca" />
-        <span className="wrap-anywhere">
-          {local.location}
-          {posicao && ponto && <strong className="font-semibold"> • {textoDistancia(distanciaKm(posicao, ponto))}</strong>}
-        </span>
-      </p>
+      <EnderecoLocal local={local} posicao={posicao} />
 
       <ul className="mt-4 space-y-2">
         {local.reports.map((r) => (

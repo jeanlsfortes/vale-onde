@@ -117,6 +117,8 @@ A lista tem dois modos, Lista e Mapa, e pode ser ordenada por "Mais perto".
   passam a contar a partir dali. O mapa só pede a localização sozinho quando a pessoa clica em Mapa ou já tinha
   liberado antes; reaberto de outra visita, espera o toque em "Minha localização".
 - O ponto de cada local é opcional e marcado no cadastro, buscando o endereço ou tocando no mapa.
+- Na lista, tocar no endereço abre um mini mapa; tocar de novo mostra Google Maps, Waze, Apple Maps e copiar. Sem ponto
+  marcado, o site procura pelo texto (rua, depois bairro, depois cidade) e avisa que a posição é aproximada.
 - As buscas de endereço e de cidade usam o Nominatim, do OpenStreetMap, que aceita no máximo uma consulta por segundo.
   Esse limite vale para o site inteiro, mesmo com várias instâncias na Vercel, porque a vez fica marcada no banco.
   Se muita gente buscar ao mesmo tempo, a busca responde "tente de novo em alguns segundos" em vez de travar.

@@ -219,3 +219,58 @@ export interface ResultadoEndereco {
   lat: number;
   lng: number;
 }
+
+/** "aproximada" = rua achada pelo texto do endereço; "bairro" e "cidade" só mostram a região. */
+export type Precisao = "exata" | "aproximada" | "bairro" | "cidade";
+
+const ABREVIACOES: [RegExp, string][] = [
+  [/^R\.?\s+/i, "Rua "],
+  [/^Av\.?\s+/i, "Avenida "],
+  [/^Tv\.?\s+/i, "Travessa "],
+  [/^Rod\.?\s+/i, "Rodovia "],
+  [/^P[çc]a?\.?\s+/i, "Praça "],
+  [/\bAlm\.\s*/i, "Almirante "],
+  [/\bCel\.\s*/i, "Coronel "],
+  [/\bGen\.\s*/i, "General "],
+  [/\bDr\.\s*/i, "Doutor "],
+  [/\bPres\.\s*/i, "Presidente "],
+];
+const LOGRADOURO = /^(rua|avenida|travessa|rodovia|praça|alameda|estrada|largo|via)\s/i;
+
+/**
+ * Buscas para achar no mapa um endereço escrito à mão, da mais precisa para a mais ampla.
+ * O OpenStreetMap não entende "R. Alm. Fulano, 240 - Bairro, Cidade - MT" nem conhece todas as ruas.
+ */
+export function buscasDoEndereco(endereco: string): { q: string; precisao: Precisao }[] {
+  const partes = endereco
+    .split(/\s+[-–]\s+|[,/•\n]/)
+    .map((p) => ABREVIACOES.reduce((t, [de, para]) => t.replace(de, para), p.trim()))
+    .filter(Boolean);
+  const uf = partes.length > 1 && /^[A-Z]{2}$/.test(partes.at(-1)!) ? partes.pop()! : null;
+  const comUf = (p: string[]) => [...p, ...(uf ? [uf] : [])].join(", ");
+
+  const temRua = partes.some((p) => LOGRADOURO.test(p));
+  const lugares = partes.filter((p) => !LOGRADOURO.test(p) && !/^(n[º°.]?\s*)?\d+\w?$|^s\/?n$/i.test(p));
+  const buscas: { q: string; precisao: Precisao }[] = [];
+  if (temRua) buscas.push({ q: comUf(partes), precisao: "aproximada" });
+  if (lugares.length > 1) buscas.push({ q: comUf(lugares), precisao: "bairro" });
+  if (lugares.length) buscas.push({ q: comUf(lugares.slice(-1)), precisao: "cidade" });
+  return buscas.filter((b) => b.q.length >= 3);
+}
+
+/** Links que abrem o local em outros apps. Sem ponto marcado, vai o texto: o app acha melhor pelo nome e número. */
+export function linksDeMapa(local: Pick<Local, "name" | "location" | "lat" | "lng">): { app: string; url: string }[] {
+  const p = pontoDo(local);
+  const texto = encodeURIComponent(`${local.name}, ${local.location}`);
+  return p
+    ? [
+        { app: "Google Maps", url: `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` },
+        { app: "Waze", url: `https://waze.com/ul?ll=${p.lat},${p.lng}&navigate=yes` },
+        { app: "Apple Maps", url: `https://maps.apple.com/?daddr=${p.lat},${p.lng}` },
+      ]
+    : [
+        { app: "Google Maps", url: `https://www.google.com/maps/search/?api=1&query=${texto}` },
+        { app: "Waze", url: `https://waze.com/ul?q=${texto}` },
+        { app: "Apple Maps", url: `https://maps.apple.com/?q=${texto}` },
+      ];
+}
